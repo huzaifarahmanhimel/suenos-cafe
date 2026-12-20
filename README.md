@@ -1,6 +1,6 @@
 # Sueños Café website
 
-This folder contains the editable static website from revision b0abff239f6de61a440216615b9edf208d3ca780. No build step or npm dependencies are needed.
+This folder contains the editable static website from revision 10520b6966c39190275a6f4e76d20f6be06a1080. No build step or npm dependencies are needed.
 
 ## Run locally
 
@@ -24,10 +24,30 @@ Visit http://127.0.0.1:8000/ and press Ctrl+C in the terminal to stop. Use a loc
 - Catering at /catering/ uses package prices in the HTML and the minimum and delivery rules in pages.js. Update the visible terms and calculator together.
 - Membership at /club/ uses three monthly Stripe checkout links. Check prices and checkout destinations together before changing plans.
 - Shared layouts and motion live in style.css, pages.css, nav.js and pages.js.
-- The four transparent branded cup images are cup0.webp through cup3.webp in dist. The homepage uses all four. Catering uses the burgundy cup and Membership uses the green cup.
+- The four transparent branded cup images are cup0.webp through cup3.webp in dist. The homepage membership section uses all four. Catering uses the burgundy cup and Membership uses the green cup.
 
 ## Hosting
 
 Publish the contents of dist at the domain root with directory indexes enabled. Keep the folder structure intact. Use HTTPS. The logo and fonts are bundled. Font licenses are included in licenses.
 
 Ordering, payment processing, annual plans, opening updates and the catering inquiry form use external services. The estimate email link opens the visitor’s mail app. Review the external links if replacing suenoscafe.com. This package contains the website front end only.
+
+## Cinematic homepage
+
+The scene styles are in dist/cinema.css and the scroll logic is in dist/app.js. Use /#home for a direct link past the intro. The WebGL cup uses Three.js with a local image fallback. The interior and food imagery are illustrative.
+
+The compiled mug.js is included. To change the 3D rendering, edit mug-source.js and run these commands inside dist with Node.js installed.
+
+    npm install --no-save three@0.170.0 esbuild@0.24.2
+    npx esbuild mug-source.js --bundle --minify --outfile=mug.js
+
+Exclude node_modules from deployment.
+
+## Two complete versions
+
+The cinematic website opens at /. Its supporting pages are /menu/, /catering/, /story/ and /club/. The cinematic inner pages use interior.css for styling and pages.js for motion. The Catering and Story header photographs are illustrative.
+
+The original Coffee with Valley soul. design opens at /classic/#home. Its welcome screen can be replayed at /classic/#intro. Each of its four supporting pages uses the same path as above with /classic prefixed. Both sites share images, fonts, menu data and base styles from dist. Keep the entire dist directory together when deploying this combined package. The classic folder by itself needs those shared assets.
+
+The separate original website archive can be used for a standalone classic installation at the domain root.
+Visit /#valley for the new floating cups section. Its styles and animation use valley.css and valley.js.
