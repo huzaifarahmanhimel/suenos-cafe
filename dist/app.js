@@ -1,10 +1,3 @@
-if(location.hash==='#menu')location.replace('/menu/');
-for(let i=0;i<24;i++){
- $('#rays').innerHTML+='<path d="M0 -24V-'+(i%2?32:38)+'" transform="rotate('+15*i+')"/>';
- }
-$('#tape').innerHTML='<span>'+['Coffee','Matcha','Schiacciata','Gelato','Dolci','Bibite'].map(x=>x+'<b>✳</b>').join('').repeat(4)+'</span>';
-
-const scene=$('.scene');
 const welcome=$('.opening');
 function openWelcome(){
  if(welcome.open)return;
@@ -32,75 +25,55 @@ $('#replay').onclick=()=>{
 let entered=false;
 try{entered=sessionStorage.getItem('suenosEntered')==='yes'}catch{}
 if(location.hash==='#intro'||(!entered&&!location.hash))openWelcome();
-scene.onpointermove=e=>{
- if(motion.matches||e.pointerType==='touch')return;
- const r=scene.getBoundingClientRect();
- scene.style.setProperty('--x',(e.clientX/r.width-.5)*30+'px');
- scene.style.setProperty('--y',((e.clientY-r.y)/r.height-.5)*23+'px');
-}
-scene.onpointerleave=()=>{scene.style.setProperty('--x','0px');scene.style.setProperty('--y','0px')};
-
-// Pin one composition. The same cup stays in front of both scenes.
-const track=$('.journey'), green=$('.c2'), blend=$('.blend');
-const exits=[['.c0',-18,-55],['.c1',-28,-95],['.c3',26,-80],['.intro',-7,-48],['.place',3,-35],['.b1',-10,-25],['.b2',-12,-37],['.b3',8,-27],['.b4',11,-16]].map(([q,x,y])=>[$(q),x,y]);
-const ease=t=>{t=Math.max(0,Math.min(t,1));return t*t*(3-2*t)};
-let target=0,progress=0,frame=0,last=0,run=1;
-function paint(t){
- const a=ease(t/.92), reveal=ease((t-.36)/.61), exit=ease(t/.69);
- green.style.setProperty('--travel',a);
- for(const [el,x,y] of exits){
-  el.style.translate=x*exit+'vw '+y*exit+'svh';
-  el.style.opacity=1-ease((t-.08)/.48);
-  el.style.visibility=t>=.57?'hidden':'visible';
+const bound=x=>Math.max(0,Math.min(1,x));
+function smooth(x){x=bound(x);return x*x*(3-2*x)}
+const scenes=[...document.querySelectorAll('.roll')].map(el=>({
+ section:el,shot:el.querySelector('.shot'),title:el.querySelector('.title'),room:el.querySelector('.room'),shadow:el.querySelector('.shadow')
+}));
+const reveals=[...document.querySelectorAll('.selection a,.feature>div:not(.cups),.feature>img,.cups img')];
+const mug=$('#ceramic'),layers=[...document.querySelectorAll('.stack img')];
+function render(){
+ const h=innerHeight;
+ $('header').classList.toggle('dark',scrollY>h*.8);
+ for(const [i,{section,shot,title,room,shadow}] of scenes.entries()){
+  const r=section.getBoundingClientRect();
+  if(r.bottom<0||r.top>h)continue;
+  const t=motion.matches?0:bound(-r.top/Math.max(1,r.height-shot.offsetHeight));
+  const a=smooth(t/.45),b=smooth((t-.24)/.76);
+  shot.style.setProperty('--fade',motion.matches?0:Math.max(.44*smooth((t-.78)/.22),.72*smooth(r.top/h)));
+  title.style.opacity=1-a;title.style.translate='0 '+15*a+'vh';
+  room.style.scale=1.02+.21*t;
+  if(i===0){
+   const turn=smooth((t-.09)/.79);
+   mug.dataset.turn=turn;mug.dispatchEvent(new Event('turn'));
+   $('.object').style.transform='translateY('+(-10*turn)+'svh) scale('+(1+.27*a+2.3*b**3)+')';
+   $('.vapor').style.opacity=1-b*1.4;
+   const look=smooth((turn-.17)/.55);
+   const foam=$('.overhead');
+   foam.style.opacity=look;
+   foam.style.transform='translateY('+(-15*(1-look))+'%) scale(.59,'+(.12+.47*look)+')';
+   if(!mug.parentElement.classList.contains('ready')){
+    $('.backup').style.opacity=1-look;
+    $('.stamp').style.opacity=.91*(1-look);
+   }else $('.backup').style.removeProperty('opacity');
+   shadow.style.opacity=1-a;
+   $('.scroll').style.opacity=1-a;
+  }else if(i===1){
+   const lift=Math.sin(Math.PI*smooth(t/.91));
+   for(const [n,l] of layers.entries()){
+    l.style.transform='translateY('+(-lift*(3-n)*51)+'%) rotate('+lift*(n%2?3:-4)+'deg)';
+   }
+   $('.stack').style.transform='translateY('+21*lift+'%) scale('+(1+.13*b-.18*lift)+')';
+  }else{
+   $('.scoop').style.transform='translateY('+(-8*b)+'%) scale('+(1+.55*b)+') rotate('+(b*6)+'deg)';
+  }
  }
- blend.style.opacity=reveal;
- blend.inert=reveal<.45;
- blend.style.visibility=reveal>0?'visible':'hidden';
- blend.style.transform='translateY('+(1-reveal)*34+'%)';
- scene.style.setProperty('--warm',reveal);
+ for(const [i,el] of reveals.entries()){
+  const p=motion.matches?1:smooth((h-el.getBoundingClientRect().top+60-((i%4)*15))/(h*.42));
+  el.style.opacity=.08+.92*p;el.style.transform='translateY('+(1-p)*60+'px) rotate('+((i%2?1:-1)*(1-p)*5)+'deg)';
+ }
 }
-function tick(now){
- const dt=Math.max(1,Math.min(60,now-last));last=now;
- progress+=(target-progress)*(1-Math.exp(-dt/65));
- if(Math.abs(target-progress)<.0003)progress=target;
- paint(progress);
- frame=progress===target?0:requestAnimationFrame(tick);
-}
-function sync(immediate=false){
- if(motion.matches)return;
- const y=-track.getBoundingClientRect().top;
- target=Math.max(0,Math.min(1,y/run));
- if(immediate||y>run+innerHeight||y<0){progress=target;paint(progress)}
- if(!frame&&target!==progress){last=performance.now();frame=requestAnimationFrame(tick)}
-}
-function measure(){
- cancelAnimationFrame(frame);frame=0;
- run=Math.max(1,track.offsetHeight-$('.top').offsetHeight);
- if(motion.matches){paint(0);return}
- sync(true)
-}
-window.addEventListener('scroll',()=>sync(),{passive:true});
-window.addEventListener('resize',measure);
-window.addEventListener('pageshow',measure);
-motion.addEventListener('change',measure);measure();
-
-// Tie the three entrances to viewport position so scrolling back retraces them.
-const signatures=[...document.querySelectorAll('.signature')];
-let scheduled=false;
-function renderSignatures(){
- scheduled=false;
- const h=innerHeight,stacked=innerWidth<=740;
- const positions=signatures.map(el=>el.getBoundingClientRect().top);
- signatures.forEach((el,i)=>{
-  const delay=stacked?0:i*.058;
-  const shown=motion.matches?1:ease((1-positions[i]/h-delay)/.43);
-  el.style.setProperty('--rest',1-shown);
-  el.style.opacity=.12+.88*shown;
- });
-}
-function scheduleSignatures(){
- if(!scheduled){scheduled=true;requestAnimationFrame(renderSignatures)}
-}
-for(const event of ['scroll','resize','pageshow','load'])window.addEventListener(event,scheduleSignatures,{passive:true});
-motion.addEventListener('change',scheduleSignatures);
-renderSignatures();
+let raf;
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
+for(const e of ['scroll','resize','pageshow','load'])window.addEventListener(e,schedule,{passive:true});
+motion.addEventListener('change',schedule);render();

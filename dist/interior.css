@@ -1,0 +1,103 @@
+.inner{--gold:#e6c38e;--cream:#fff4df;--night:#100e0c;--rule:#cda66b55;background:var(--night);color:var(--cream)}
+.inner header{border:0}
+.inner nav [aria-current]{color:#ffe1ac;text-decoration-color:#d8ac6c}
+.inner main{background:var(--night)}
+.inner h1,.inner h2,.inner h3,.inner #menu h2{font:400 clamp(36px,4.1vw,74px)/1.09 Georgia,serif;letter-spacing:.035em}
+.inner h1{font-size:clamp(64px,6.7vw,126px);line-height:1.02;letter-spacing:.025em}
+.inner em{font-style:italic;color:var(--gold)}
+.inner main .eyebrow{color:var(--gold);letter-spacing:.24em}
+.inner main .eyebrow:before{content:'';width:40px;height:1px;background:currentColor}
+.inner main p{color:#eadfce;line-height:1.6}
+.inner main .pill,.inner footer .pill{border-radius:0;color:#24170c;background:#f3d6a8;justify-content:center;text-transform:uppercase;font:700 13px dm;letter-spacing:.12em;height:auto;min-height:50px;padding:14px 26px;text-align:center}
+.inner main .pill:hover{background:#fff1d7;box-shadow:0 6px 28px #a1703a3d}
+.page-banner{position:relative;isolation:isolate;overflow:hidden;perspective:1200px}
+.page-banner:before,.scenery,.dust{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.scenery{background:center/cover url('/cafe.webp');filter:brightness(.72);transform-origin:68% 55%;z-index:-2}
+.story .scenery{background-image:url('/pour.webp');filter:none}
+.catering .scenery{background-image:url('/feast.webp');filter:none}
+.club .scenery{filter:blur(6px) brightness(.55)}
+.page-banner:before{content:'';background:linear-gradient(90deg,#0d0907ed 0%,#100b089e 36%,transparent 70%),linear-gradient(#0c08053d,transparent 30%,transparent 68%,#100e0c)}
+.dust i{position:absolute;width:3px;height:3px;border-radius:100%;background:#ffdf97;box-shadow:0 0 8px #fbbb59;animation:drift 11s infinite ease-in-out}
+@keyframes drift{0%,100%{opacity:0;translate:0 5vh}45%{opacity:.6}85%{opacity:0;translate:46px -22vh}}
+.spread{min-height:88svh;padding:clamp(118px,10vw,190px) 0 7vw;gap:2%;position:relative}
+.lead{animation:lead-in 1s both cubic-bezier(.2,.72,.25,1)}
+@keyframes lead-in{from{opacity:0;transform:translate3d(0,45px,-100px)}}
+.lead p{max-width:36ch;text-shadow:0 1px 8px #0009}
+.lead .pill{margin-top:6px}
+.picture{transform-style:preserve-3d;perspective:1050px;animation:lead-in 1.15s both}
+.foods .picture{aspect-ratio:1.45}
+.foods .spread{min-height:69svh}
+.foods .object{width:min(43vw,64svh);top:61%;left:45%;filter:none}
+.foods .object .stamp{top:43%}
+.foods .backup{top:20%}
+.foods .object:not(.ready) .shadow{top:66%}
+.club .picture{aspect-ratio:1.15}
+.vip{position:absolute;width:75%;top:15%;left:28%;aspect-ratio:1.62;transform-style:preserve-3d;filter:none;rotate:12deg}
+.passface{position:absolute;inset:0;border:1px solid #e9c685;border-radius:6% / 10%;background:repeating-radial-gradient(ellipse at 5% 110%,transparent 0 8px,#f8e0b61c 9px 10px),linear-gradient(115deg,#152921,#324735 56%,#132218);box-shadow:0 2px #795533,0 4px #cda969,0 26px 45px #0009;overflow:hidden;color:#f5d5a3}
+.passface:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,#ffdda638 48%,transparent 62%);background-size:300%;background-position:var(--sheen,65%) center}
+.passface img{position:absolute;width:86%;top:-6%;right:-18%;mix-blend-mode:screen;filter:contrast(1.35)}
+.passface span,.passface small{position:absolute;right:7%;bottom:17%;font:normal min(2.1vw,36px) Georgia;letter-spacing:.04em}
+.passface small{bottom:7%;font:600 clamp(10px,.85vw,15px) dm;letter-spacing:.25em;text-transform:uppercase}
+.takeaway{height:85%;top:12%;left:3%;rotate:-12deg;filter:drop-shadow(10px 22px 15px #0008)}
+.paper{background:var(--night)}
+.inner h3{font-size:clamp(27px,2.4vw,45px)}
+.inner .plans article,.inner aside{border-radius:2px;border:1px solid var(--rule);color:var(--cream);background:linear-gradient(140deg,#241e18,#14110f)}
+.inner .plans article:nth-child(2){background:linear-gradient(140deg,#22372c,#101c16);border-color:#d4ae73}
+.rate,output,#items strong,.details{color:var(--gold)}
+.plans li,fieldset label,.amount,.delivery{border-color:var(--rule)}
+fieldset label{padding-inline:10px;transition:background .3s;color:#e4d5bf}
+fieldset label:has(:checked){background:#d4a36414}
+fieldset strong{color:var(--cream)}
+input{accent-color:#e7ba76;color-scheme:dark}
+.family{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:9%;perspective:1300px}
+.family>img{width:100%;border-radius:50% 50% 0 0 / 40% 40% 0 0;box-shadow:0 25px 60px #0007}
+.prose p{font:400 clamp(18px,1.4vw,24px)/1.65 dm;max-width:45ch}
+.pairing{border-top:1px solid var(--rule)}
+#estimate,#plans,#kitchen,#menu{scroll-margin-top:72px}
+.inner #menu{padding-block:58px 105px}
+.inner #menu h2{font-size:clamp(32px,3vw,54px)}
+.menuhead label{border-color:var(--rule);border-radius:0}
+.menuhead input{width:min(21vw,340px);height:24px}
+.menuhead input::placeholder{color:#e0ceaf}
+.inner #filters button{border:1px solid transparent;border-bottom-color:var(--rule);border-radius:0;color:#dec8a7;padding:12px 14px}
+.inner #filters button:is([aria-pressed=true],:hover){background:#edce9f;color:#1c1109}
+.inner #count{color:#cfb691;margin:25px 0}
+#items .plate{aspect-ratio:1.45;border-radius:0;background:radial-gradient(ellipse,#4d3726,#1d1814 78%);perspective:750px}
+#items .plate img:not([src*="hero"]){width:67%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;mix-blend-mode:normal;box-shadow:0 18px 24px #0008}
+#items .plate img{transition:transform .5s cubic-bezier(.21,.62,.28,1)}
+#items button:hover .plate img{transform:translateZ(52px) rotateY(-10deg) rotateX(6deg)}
+#items small,#info small{color:#dbb983}
+#items span,#info h3{font:400 clamp(21px,1.8vw,32px) Georgia;letter-spacing:0}
+.desc{color:#d8c9b6}
+.inner dialog{background:#211a15;border:1px solid var(--rule);border-radius:3px}
+.inner dialog img{mix-blend-mode:normal;display:block;margin:0 auto 22px;width:100%}
+.inner dialog h3{margin:10px 0 20px}
+.inner dialog::backdrop{background:#080504cc}
+.inner #close{background:#ebd3b2;color:#13100f}
+.inner footer{border-top:1px solid var(--rule)}
+@media(max-width:780px){
+.spread,.foods .spread{min-height:0;gap:28px;padding:116px 0 48px}
+.lead p{margin:0 auto 20px;font-size:17px}
+.inner h1{font-size:clamp(44px,12.5vw,72px);margin:16px 0}
+.inner main .eyebrow:after{content:'';height:1px;width:40px;background:currentColor}
+.story .spread,.catering .spread{min-height:92svh;display:flex;align-items:flex-end;padding-top:42svh;justify-content:center}
+.story .scenery,.catering .scenery{background-position:81% center;bottom:22%}
+.catering .scenery{background-position:76% center}
+.page-banner:before{background:linear-gradient(#0f090469,transparent 23%,#100e0c99 44%,#100e0c 77%)}
+.foods .page-banner:before,.club .page-banner:before{background:linear-gradient(#100e0c9c,#100e0cab 45%,#100e0c55 74%,#100e0c)}
+.foods .picture{width:min(90vw,440px);aspect-ratio:1.55}
+.foods .object{width:min(87vw,436px);top:48%;left:48%}
+.club .picture{width:min(80vw,370px);margin-top:0}
+.passface span{font-size:clamp(15px,4vw,21px)}
+.family{grid-template-columns:1fr;gap:50px}
+.family>img{max-width:460px;margin:auto}
+.inner .plans article,aside{padding:24px}
+.inner #menu{padding-top:22px}
+.inner #filters{gap:4px}
+.inner #filters button{padding:9px 10px}
+#items .plate{aspect-ratio:1}
+#items .plate img:not([src*="hero"]){width:86%}
+#items span{font-size:18px;flex-wrap:wrap}
+.inner #menu h2{margin-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){.dust{display:none}}

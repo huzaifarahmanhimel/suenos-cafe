@@ -31,7 +31,7 @@ fetch('/menu.json').then(r=>r.json()).then(data=>{
  let b=document.createElement('button');b.textContent=names[cat]||cat;b.dataset.cat=cat;b.onclick=()=>filter(cat);$('#filters').append(b)
  }
  $('#search').oninput=()=>filter(active);$('#reset').onclick=()=>{$('#search').value='';filter('All')};filter('All')
- const featured={'#horchata-cold-brew':19,'#il-pesto':1,'#la-patria-matcha':21};
+ const featured={'#la-sognatrice':0,'#horchata-cold-brew':19,'#il-pesto':1,'#la-patria-matcha':21};
  if(Object.hasOwn(featured,location.hash)){
   openItem(featured[location.hash]);
   $('dialog').addEventListener('close',()=>history.replaceState(null,'',location.pathname),{once:true});
