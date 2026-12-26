@@ -1,6 +1,6 @@
 # Sueños Café website
 
-This folder contains the editable static website from revision b2ae2543d119164ad1b1529e2f6154aa75804b12. No build step or npm dependencies are needed.
+This folder contains the editable static website from revision 19462da9c3a6e0474d4492859e1cf6bed5baf934. No build step or npm dependencies are needed.
 
 ## Run locally
 
