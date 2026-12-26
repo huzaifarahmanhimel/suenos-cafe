@@ -1,6 +1,6 @@
 # Sueños Café website
 
-This folder contains the editable static website from revision 10520b6966c39190275a6f4e76d20f6be06a1080. No build step or npm dependencies are needed.
+This folder contains the editable static website from revision b2ae2543d119164ad1b1529e2f6154aa75804b12. No build step or npm dependencies are needed.
 
 ## Run locally
 
@@ -21,8 +21,8 @@ Visit http://127.0.0.1:8000/ and press Ctrl+C in the terminal to stop. Use a loc
 - Home at / uses index.html and app.js. Open /#intro to replay the welcome screen.
 - Menu at /menu/ uses menu.js and menu.json. Keep the numbered WebP images aligned with product order and check the featured image mapping in menu.js. Update homepage prices separately.
 - Our Story at /story/ uses the café table illustration.
-- Catering at /catering/ uses package prices in the HTML and the minimum and delivery rules in pages.js. Update the visible terms and calculator together.
-- Membership at /club/ uses three monthly Stripe checkout links. Check prices and checkout destinations together before changing plans.
+- Catering at /catering/ uses package prices in the HTML and the minimum and delivery rules in packages.js. Update the visible terms and calculator together.
+- Both Membership pages use monthly Stripe destinations in their HTML. Annual inquiries go to https://suenoscafe.com/club/#reserve. Edit data-month and data-year with visible rates. Both versions share packages.js and packages.css.
 - Shared layouts and motion live in style.css, pages.css, nav.js and pages.js.
 - The four transparent branded cup images are cup0.webp through cup3.webp in dist. The homepage membership section uses all four. Catering uses the burgundy cup and Membership uses the green cup.
 
@@ -51,3 +51,6 @@ The original Coffee with Valley soul. design opens at /classic/#home. Its welcom
 
 The separate original website archive can be used for a standalone classic installation at the domain root.
 Visit /#valley for the new floating cups section. Its styles and animation use valley.css and valley.js.
+Both menus use counter.css and the matched PNG masks in dist/masks. Remove or replace the matching mask rule when swapping a numbered photo.
+The cinematic and classic menus share dist/menu.js and dist/menu.json. Sandwich and coffee add-on prices are stored in the third element of each relevant category. Prices were checked against https://suenoscafe.com/menu/ on 26 December 2026. Future changes require a manual update.
+Catering and membership checked against https://suenoscafe.com/catering/ and https://suenoscafe.com/club/ on 26 December 2026. Coffee boxes are quoted separately. Keep both sets of HTML in sync.
