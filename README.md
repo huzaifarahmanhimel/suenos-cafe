@@ -1,61 +1,17 @@
-# Sueños Café website
+# Order page only
 
-This folder contains the editable static website from revision c7beb1ca8efdf00c8427b51d8d3d844461e872ce. No build step or npm dependencies are needed.
+The design file order/index.html works with the last design package and its existing root assets. Its opening button uses the production signup at https://suenoscafe.com/order/#updates and Membership uses /club/.
 
-## Run locally
+## Merging into suenoscafe.com
 
-Extract the archive. Open a terminal beside this file. With Python 3 installed, run one of these commands.
+Keep the production header, footer, analytics choices, form scripts and form handler. Do not deploy the standalone design directly over the live Order page because the production signup lives at the same URL.
 
-Windows
+For an HTML repository, run the following from this folder with Python 3. The optional helper creates order-review.html here and leaves the repository untouched.
 
-    py -m http.server 8000 --bind 127.0.0.1 --directory dist
+    python3 merge-order.py /path/to/suenoscafe/order/index.html
 
-macOS or Linux
+The helper retains the live #updates block, replaces the contents of main, and adds Order-only styles to the head. Review against the current source before merging. It assumes the site already includes the redesign styles for .page-art, .reading, .cta and .allergy and serves /table.webp. For other layouts use the corresponding styles from the full design as a reference. Keep the current shared scripts and other pages.
 
-    python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+For a template or a manual merge, use the design main content and inline style, replacing everything between BEGIN UPDATES and END UPDATES with the existing live #updates block, including the form and its status messages. Keep the live main attributes.
 
-Visit http://127.0.0.1:8000/ and press Ctrl+C in the terminal to stop. Use a local server because the menu fetches JSON and the paths start at the site root.
-
-## Pages and edits
-
-- Home at / uses index.html and app.js.
-- Menu at /menu/ uses menu.js and menu.json. Keep the numbered WebP images aligned with product order and check the featured image mapping in menu.js. Update homepage prices separately.
-- Our Story at /story/ uses the café table illustration.
-- Catering at /catering/ uses package prices in the HTML and the minimum and delivery rules in packages.js. Update the visible terms and calculator together.
-- Membership at /club/ uses monthly Stripe destinations in its HTML. Annual inquiries go to https://suenoscafe.com/club/#reserve. Edit data-month and data-year with visible rates. Catering and Membership share packages.js and packages.css.
-- Shared layouts and motion live in style.css, pages.css, nav.js and pages.js.
-- The four transparent branded cup images are cup0.webp through cup3.webp in dist. The homepage membership section uses all four. Catering uses the burgundy cup and Membership uses the green cup.
-
-## Hosting
-
-Publish the contents of dist at the domain root with directory indexes enabled. Keep the folder structure intact. Use HTTPS. The logo and fonts are bundled. Font licenses are included in licenses.
-
-Ordering, payment processing, annual inquiries and the catering inquiry form use external services. The estimate email link opens the visitor’s mail app. Review the external links if replacing suenoscafe.com. This package contains the website front end only.
-
-## Cinematic homepage
-
-The scene styles are in dist/cinema.css and the scroll logic is in dist/app.js. The WebGL cup uses Three.js with a local image fallback. The interior and food imagery are illustrative.
-
-The compiled mug.js is included. To change the 3D rendering, edit mug-source.js and run these commands inside dist with Node.js installed.
-
-    npm install --no-save three@0.170.0 esbuild@0.24.2
-    npx esbuild mug-source.js --bundle --minify --outfile=mug.js
-
-Exclude node_modules from deployment.
-
-## Cinematic site
-
-The cinematic website opens at /. Its supporting pages are /menu/, /catering/, /story/ and /club/. The cinematic inner pages use interior.css for styling and pages.js for motion. The Catering and Story header photographs are illustrative.
-
-Visit /#valley for the new floating cups section. Its styles and animation use valley.css and valley.js.
-The menu uses counter.css and the matched PNG masks in dist/masks. Remove or replace the matching mask rule when swapping a numbered photo.
-The menu uses dist/menu.js and dist/menu.json. Sandwich and coffee add-on prices are stored in the third element of each relevant category. Prices were checked against https://suenoscafe.com/menu/ on 26 December 2026. Future changes require a manual update.
-Catering and membership checked against https://suenoscafe.com/catering/ and https://suenoscafe.com/club/ on 26 December 2026. Coffee boxes are quoted separately.
-
-## January 2027 soft opening
-
-The cinematic site contains 45 pages. The header, footer and notices are included in each HTML file. Update launch.css for their appearance. Search across all HTML files and packages.js when changing hours, dates or plan terms. Keep the nut labels in menu.js aligned with the menu.json item order.
-
-The site has 26 abridged guides under /guides/ and eight menu sections under /menu/. Other routes include /order/, /contact/, /visit/, /sandwich-drop/ and /privacy/. Sandwich Drop opens an email draft. No analytics script is installed.
-
-Before replacing the original domain, configure real inquiry destinations for the existing suenoscafe.com links in the club and catering pages and packages.js. Confirm subscription terms and billing timing with the payment processor. DoorDash and Uber Eats need verified storefront links in order/index.html. Replace each disabled button with a link once available. Check Clover and Grubhub availability before opening. The Spanish edition is a later phase.
+Verify the email field, validation and success state in staging, and confirm that See membership opens /club/. No production signup was submitted during design work.
