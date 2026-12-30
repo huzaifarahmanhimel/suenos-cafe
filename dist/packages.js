@@ -3,15 +3,17 @@
  const plans = [...document.querySelectorAll('.plans article')].map(card => {
   const link = card.querySelector('a')
   const rate = card.querySelector('.rate')
-  return {link, rate, name: card.querySelector('h3').textContent, checkout:link.href,
+  return {link, rate, panel:card.querySelector(".join-terms"), name: card.querySelector('h3').textContent, checkout:link.href,
    saving:card.querySelector('.saving'), month:+rate.dataset.month, year:+rate.dataset.year}
  })
  const dollars = amount => '$'+amount.toLocaleString('en-US')
  function billing(yearly){
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed', String(Boolean(i)===yearly)))
-  for (const {link,rate,name,checkout,saving,month,year} of plans){
+  for (const {link,rate,panel,name,checkout,saving,month,year} of plans){
    rate.innerHTML='<span>'+dollars(yearly?year:month)+'</span> / '+(yearly?'year':'month')
    saving.textContent=yearly?'Save '+dollars(month*12-year)+' a year':'Yearly option · '+dollars(year)
+   panel.querySelector('.join-price').textContent=dollars(yearly?year:month)+(yearly?' a year':' a month')
+   panel.querySelector('strong').textContent=yearly?'You will be charged when you join,':'You will be charged today,'
    link.href=yearly?'https://suenoscafe.com/club/#reserve':checkout
    link.textContent=yearly?'Ask about '+name:'Join '+name
   }

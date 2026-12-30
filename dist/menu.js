@@ -1,3 +1,4 @@
+function nuts(i){return [0,34,35,36,37,41,43].includes(i)?'<div class="nuts">Contains nuts</div>':''}
 const extrasByCategory = new Map()
 function priceList(category){
  const extras = extrasByCategory.get(category)
@@ -16,7 +17,7 @@ function showExtras(category){
 let items=[],active='All'
 function openItem(id){
  const [name,description,price,cat]=items[id];
- $('#info').innerHTML='<div class="plate" aria-hidden="true"><img alt="" src="/'+photo(id)+'.webp"></div><small>'+cat+'</small><h3>'+name+' · $'+price+'</h3><p>'+description+'</p>'+priceList(cat)+'<a class="details" href="https://suenoscafe.com/order/">Check ordering availability</a>';
+ $('#info').innerHTML='<div class="plate" aria-hidden="true"><img alt="" src="/'+photo(id)+'.webp"></div><small>'+cat+'</small><h3>'+name+' · $'+price+'</h3><p>'+description+'</p>'+nuts(id)+$('.allergy').outerHTML+priceList(cat)+'<a class="details" href="/order/">Check ordering availability</a>';
  $('dialog').showModal(); $('dialog').scrollTop=0
 }
 $('#close').onclick=()=>$('dialog').close();$('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()};
@@ -34,7 +35,7 @@ function filter(cat){
  if(cat!=='All'&&cat!==category)continue;
  if(!normalize([name,desc,category,names[category],...(extrasByCategory.get(category)||[]).map(x=>x[0])].join(' ')).includes(query))continue;
  let b=document.createElement('button');
- b.innerHTML='<div class="plate" aria-hidden="true"><img loading="lazy" alt="" src="/'+photo(i)+'.webp"></div><small>'+category+'</small><span>'+name.split(' (')[0]+'<strong>$'+price+'</strong></span><div class="desc">'+desc+'</div>';
+ b.innerHTML='<div class="plate" aria-hidden="true"><img loading="lazy" alt="" src="/'+photo(i)+'.webp"></div><small>'+category+'</small><span>'+name.split(' (')[0]+'<strong>$'+price+'</strong></span><div class="desc">'+desc+'</div>'+nuts(i);
  b.onclick=()=>openItem(i);list.append(b)
  }
  let n=list.childElementCount;$('#count').textContent=n?n+' item'+(n===1?'':'s'):'No matching items. Try another category or search.';
@@ -46,7 +47,7 @@ fetch('/menu.json').then(r=>r.json()).then(data=>{
  for(const cat of ['All','Coffee','Matcha','Schiacciata','Gelato','Gelato Drinks','Dolci','Bibite','Bundles']){
  let b=document.createElement('button');b.textContent=names[cat]||cat;b.dataset.cat=cat;b.onclick=()=>filter(cat);$('#filters').append(b)
  }
- $('#search').oninput=()=>filter(active);$('#reset').onclick=()=>{$('#search').value='';filter('All')};filter('All')
+ $('#search').oninput=()=>filter(active);$('#reset').onclick=()=>{$('#search').value='';filter('All')};filter(document.body.dataset.category||'All')
  const featured={'#la-sognatrice':0,'#horchata-cold-brew':19,'#il-pesto':1,'#la-patria-matcha':21};
  if(Object.hasOwn(featured,location.hash)){
   openItem(featured[location.hash]);

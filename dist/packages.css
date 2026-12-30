@@ -4,7 +4,7 @@
 .billing small{display:inline-block;font:600 12px dm;margin:0 0 0 8px}
 .billing [aria-pressed=true]{background:#edce9f;color:#171209}
 #plans .plans article,#estimate aside{background:linear-gradient(135deg,#22201a,#111510);border:1px solid var(--edge);color:#fff1dc;border-radius:5px;min-width:0}
-#plans .plans article:nth-child(2){background:linear-gradient(145deg,#284739,#10241c);border-color:#d4ae73}
+#plans .plans article:first-child{background:linear-gradient(145deg,#284739,#10241c);border-color:#d4ae73}
 #plans .plans .pill,#estimate aside .pill{background:#f3d6a8;color:#23180c;padding:12px;text-align:center;letter-spacing:.06em;height:auto;min-height:50px}
 #plans .plans .pill:hover,#estimate aside .pill:hover{background:#fff0d6}
 #plans .rate,#plans .details,#estimate .details,#estimate b,#estimate output{color:#ecc98e}

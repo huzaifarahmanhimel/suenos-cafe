@@ -9,7 +9,7 @@
       ],
       [
         "Il Pesto (Chicken Pesto)",
-        "Italian-seasoned chicken, house-made basil pesto, fresh mozzarella, ripe tomato, and arugula, pressed until the olive-oil crust crackles.",
+        "Italian-seasoned chicken, basil pesto, fresh mozzarella, ripe tomato, and arugula, pressed until the olive-oil crust crackles.",
         13
       ],
       [
@@ -29,12 +29,12 @@
       ],
       [
         "Il Tacchino (Turkey Pecorino)",
-        "Sliced turkey, house-made pesto, pecorino ricotta, tomato, and arugula. Bright, sharp, and lunch-meeting friendly.",
+        "Sliced turkey, basil pesto, pecorino ricotta, tomato, and arugula. Bright, sharp, and lunch-meeting friendly.",
         13
       ],
       [
         "L'Orto (Roasted Veggie)",
-        "House-made pesto, roasted red pepper spread, sharp provolone, roasted peppers, squash, zucchini, and arugula. The garden, pressed.",
+        "Basil pesto, roasted red pepper spread, sharp provolone, roasted peppers, squash, zucchini, and arugula. The garden, pressed.",
         12
       ]
     ],
@@ -70,7 +70,7 @@
     [
       [
         "Espresso",
-        "A rich, velvety double shot with a hazelnut crema. In Florence it is called simply un caffè.",
+        "A rich, velvety double shot with a golden crema. In Florence it is called simply un caffè.",
         3
       ],
       [
@@ -190,17 +190,17 @@
     [
       [
         "Affogato al Caffè (Affogato)",
-        "A hot shot of espresso poured over cold, small-batch gelato. Drowned, as the Italians say, and better for it.",
+        "A hot shot of espresso poured over cold, creamy gelato. Drowned, as the Italians say, and better for it.",
         7
       ],
       [
         "Gelato Shake",
-        "Your favorite small-batch gelato blended thick, creamy, and dreamy. Pick your flavor.",
+        "Your favorite creamy gelato blended thick, creamy, and dreamy. Pick your flavor.",
         9
       ],
       [
         "Gelato Latte",
-        "Espresso, steamed milk, and a scoop of small-batch gelato, a silky dessert latte.",
+        "Espresso, steamed milk, and a scoop of creamy gelato, a silky dessert latte.",
         8
       ]
     ]
@@ -210,22 +210,22 @@
     [
       [
         "1 Scoop",
-        "One scoop of our rich, made-in-house small-batch gelato. Choose your flavor.",
+        "One scoop of our rich, creamy gelato. Choose your flavor.",
         5
       ],
       [
         "2 Scoops",
-        "Two scoops of small-batch gelato, mix and match your favorite flavors.",
+        "Two scoops of creamy gelato, mix and match your favorite flavors.",
         8
       ],
       [
         "3 Scoops",
-        "Three scoops of rich, small-batch gelato. Go ahead, you earned it.",
+        "Three scoops of rich, creamy gelato. Go ahead, you earned it.",
         10
       ],
       [
         "Bubble Waffle Cone",
-        "Two scoops of small-batch gelato cradled in a warm, crisp bubble waffle cone.",
+        "Two scoops of creamy gelato cradled in a warm, crisp bubble waffle cone.",
         10
       ]
     ]
@@ -285,7 +285,7 @@
       ],
       [
         "Il Trio",
-        "Lunch with dessert: any classic schiacciata, any coffee, matcha, or Italian soda up to $6, and a scoop of small-batch gelato.",
+        "Lunch with dessert: any classic schiacciata, any coffee, matcha, or Italian soda up to $6, and a scoop of creamy gelato.",
         21
       ],
       [

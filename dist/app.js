@@ -1,30 +1,3 @@
-const welcome=$('.opening');
-function openWelcome(){
- if(welcome.open)return;
- welcome.classList.remove('leaving');
- welcome.showModal();
-}
-function enterCafe(){
- if(welcome.classList.contains('leaving'))return;
- try{sessionStorage.setItem('suenosEntered','yes')}catch{}
- const finish=()=>{
-  welcome.close();
-  welcome.classList.remove('leaving');
-  $('.brand').focus({preventScroll:true});
- };
- welcome.classList.add('leaving');
- if(motion.matches)finish();
- else setTimeout(finish,1150);
-}
-$('#enter').onclick=enterCafe;
-welcome.oncancel=e=>{e.preventDefault();enterCafe()};
-$('#replay').onclick=()=>{
- openWelcome();
- window.scrollTo({top:0,behavior:'instant'});
-};
-let entered=false;
-try{entered=sessionStorage.getItem('suenosEntered')==='yes'}catch{}
-if(location.hash==='#intro'||(!entered&&!location.hash))openWelcome();
 const bound=x=>Math.max(0,Math.min(1,x));
 function smooth(x){x=bound(x);return x*x*(3-2*x)}
 const scenes=[...document.querySelectorAll('.roll')].map(el=>({
